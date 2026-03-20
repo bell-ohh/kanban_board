@@ -46,11 +46,10 @@ function SortableSubTask({ subtask, index, onRemove, onChange, theme }) {
     >
       <div
         {...listeners}
-        className={`p-1 cursor-grab transition-colors ${
-          theme === "dark"
-            ? "text-slate-400 hover:text-slate-100"
-            : "text-slate-500 hover:text-slate-900"
-        }`}
+        className={`p-1 cursor-grab transition-colors ${theme === "dark"
+          ? "text-slate-400 hover:text-slate-100"
+          : "text-slate-500 hover:text-slate-900"
+          }`}
       >
         <GripVertical className="size-4" />
       </div>
@@ -60,21 +59,19 @@ function SortableSubTask({ subtask, index, onRemove, onChange, theme }) {
         value={subtask}
         onChange={(e) => onChange(index, e.target.value)}
         placeholder="e.g Make coffee"
-        className={`flex-1 px-3 py-2 rounded-md border focus:outline-none focus:ring-2 transition ${
-          theme === "dark"
-            ? "bg-slate-900 border-slate-800 text-slate-100 placeholder-slate-500 focus:ring-purple-400"
-            : "bg-white boroder-slate-300 text-slate-900 placeholder-slate-400 focus:ring-purple-500"
-        }`}
+        className={`flex-1 px-3 py-2 rounded-md border focus:outline-none focus:ring-2 transition ${theme === "dark"
+          ? "bg-slate-900 border-slate-800 text-slate-100 placeholder-slate-500 focus:ring-purple-400"
+          : "bg-white boroder-slate-300 text-slate-900 placeholder-slate-400 focus:ring-purple-500"
+          }`}
       />
 
       <button
         type="button"
         onClick={() => onRemove(index)}
-        className={`p-2 transition-colors ${
-          theme === "dark"
-            ? "text-slate-400 hover:text-red-400"
-            : "text-salte-500 hover:text-red-500"
-        }`}
+        className={`p-2 transition-colors ${theme === "dark"
+          ? "text-slate-400 hover:text-red-400"
+          : "text-salte-500 hover:text-red-500"
+          }`}
       >
         <X className="size-4" />
       </button>
@@ -157,6 +154,7 @@ export default function CreateTaskModal({
       subtasks: validSubtasks,
       columnId,
       boardId,
+      order: Date.now(),
     });
 
     setTitle("");
@@ -171,11 +169,10 @@ export default function CreateTaskModal({
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent
-        className={`max-w-lg max-h-[600px] overflow-auto rounded-xl border shadow-lg transition-colors ${
-          theme === "dark"
-            ? "bg-slate-950 border-slate-800 text-slate-100"
-            : "bg-white border-slate-200 text-slate-900"
-        }`}
+        className={`max-w-lg max-h-[600px] overflow-auto rounded-xl border shadow-lg transition-colors ${theme === "dark"
+          ? "bg-slate-950 border-slate-800 text-slate-100"
+          : "bg-white border-slate-200 text-slate-900"
+          }`}
       >
         <DialogHeader>
           <DialogTitle className="text-lg! font-semibold">
@@ -183,12 +180,12 @@ export default function CreateTaskModal({
           </DialogTitle>
         </DialogHeader>
 
-        <form onSubmit={handleSubmit} className="space-y-6 mt-2">
+        <form onSubmit={handleSubmit}
+          className="space-y-6 mt-2">
           <div>
             <label
-              className={`block tex-sm font-medium mb-2 ${
-                theme === "dark" ? "text-slate-300" : "text-slate-700"
-              }`}
+              className={`block tex-sm font-medium mb-2 ${theme === "dark" ? "text-slate-300" : "text-slate-700"
+                }`}
             >
               Title
             </label>
@@ -197,20 +194,18 @@ export default function CreateTaskModal({
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="e.g Take coffee break"
-              className={`w-full px-3 py-2 rounded-md border focus:outline-none focus:ring-2 transition ${
-                theme === "dark"
-                  ? "bg-slate-900 border-slate-800 text-slate-100 placeholder-slate-500 focus:ring-purple-400"
-                  : "bg-white border-slate-300 text-slate-900 placeholder-slate-400 focus:ring-purple-500"
-              }`}
+              className={`w-full px-3 py-2 rounded-md border focus:outline-none focus:ring-2 transition ${theme === "dark"
+                ? "bg-slate-900 border-slate-800 text-slate-100 placeholder-slate-500 focus:ring-purple-400"
+                : "bg-white border-slate-300 text-slate-900 placeholder-slate-400 focus:ring-purple-500"
+                }`}
               required
             />
           </div>
 
           <div>
             <label
-              className={`block tex-sm font-medium mb-2 ${
-                theme === "dark" ? "text-slate-300" : "text-slate-700"
-              }`}
+              className={`block tex-sm font-medium mb-2 ${theme === "dark" ? "text-slate-300" : "text-slate-700"
+                }`}
             >
               Description
             </label>
@@ -219,19 +214,17 @@ export default function CreateTaskModal({
               onChange={(e) => setDescription(e.target.value)}
               placeholder="e.g It's always good to take a break."
               rows={4}
-              className={`w-full px-3 py-2 rounded-md border focus:outline-none focus:ring-2 transition resize-none ${
-                theme === "dark"
-                  ? "bg-slate-900 border-slate-800 text-slate-100 placeholder-slate-500 focus:ring-purple-400"
-                  : "bg-white border-slate-300 text-slate-900 placeholder-slate-400 focus:ring-purple-500"
-              }`}
+              className={`w-full px-3 py-2 rounded-md border focus:outline-none focus:ring-2 transition resize-none ${theme === "dark"
+                ? "bg-slate-900 border-slate-800 text-slate-100 placeholder-slate-500 focus:ring-purple-400"
+                : "bg-white border-slate-300 text-slate-900 placeholder-slate-400 focus:ring-purple-500"
+                }`}
             ></textarea>
           </div>
 
           <div>
             <label
-              className={`block tex-sm font-medium mb-2 ${
-                theme === "dark" ? "text-slate-300" : "text-slate-700"
-              }`}
+              className={`block tex-sm font-medium mb-2 ${theme === "dark" ? "text-slate-300" : "text-slate-700"
+                }`}
             >
               Subtasks
             </label>
@@ -263,11 +256,10 @@ export default function CreateTaskModal({
               <button
                 type="button"
                 onClick={handleAddSubtask}
-                className={`w-full py-2 border-2 border-dashed rounded-md font-medium transition ${
-                  theme === "dark"
-                    ? "border-slate-800 text-purple-400 hover:bg-slate-900"
-                    : "border-slate-300 text-purple-600 hover:bg-slate-500"
-                }`}
+                className={`w-full py-2 border-2 border-dashed rounded-md font-medium transition ${theme === "dark"
+                  ? "border-slate-800 text-purple-400 hover:bg-slate-900"
+                  : "border-slate-300 text-purple-600 hover:bg-slate-500"
+                  }`}
               >
                 + Add New Subtask
               </button>
@@ -277,28 +269,25 @@ export default function CreateTaskModal({
           <div className="grid gap-4 grid-cols-2">
             <div>
               <label
-                className={`block tex-sm font-medium mb-2 ${
-                  theme === "dark" ? "text-slate-300" : "text-slate-700"
-                }`}
+                className={`block tex-sm font-medium mb-2 ${theme === "dark" ? "text-slate-300" : "text-slate-700"
+                  }`}
               >
                 Priority
               </label>
               <Select value={priority} onValueChange={setPriority}>
                 <SelectTrigger
-                  className={`w-full transition-colors ${
-                    theme === "dark"
-                      ? "bg-slate-900 border-slate-800 text-slate-100"
-                      : "bg-white border-slate-300 text-slate-900"
-                  }`}
+                  className={`w-full transition-colors ${theme === "dark"
+                    ? "bg-slate-900 border-slate-800 text-slate-100"
+                    : "bg-white border-slate-300 text-slate-900"
+                    }`}
                 >
                   <SelectValue value="Select priority" className="w-full" />
                 </SelectTrigger>
                 <SelectContent
-                  className={`transition-colors ${
-                    theme === "dark"
-                      ? "bg-slate-900 border-slate-800 text-slate-100"
-                      : "bg-white border-slate-200 text-slate-900"
-                  }`}
+                  className={`transition-colors ${theme === "dark"
+                    ? "bg-slate-900 border-slate-800 text-slate-100"
+                    : "bg-white border-slate-200 text-slate-900"
+                    }`}
                 >
                   <SelectItem value="high">
                     <div className="flex items-center space-x-2">
@@ -324,29 +313,26 @@ export default function CreateTaskModal({
 
             <div>
               <label
-                className={`block tex-sm font-medium mb-2 ${
-                  theme === "dark" ? "text-slate-300" : "text-slate-700"
-                }`}
+                className={`block tex-sm font-medium mb-2 ${theme === "dark" ? "text-slate-300" : "text-slate-700"
+                  }`}
               >
                 Column
               </label>
               <Select value={columnId} onValueChange={setColumnId}>
                 <SelectTrigger
-                  className={`w-full transition-colors ${
-                    theme === "dark"
-                      ? "bg-slate-900 border-slate-800 text-slate-100"
-                      : "bg-white border-slate-300 text-salte-900"
-                  }`}
+                  className={`w-full transition-colors ${theme === "dark"
+                    ? "bg-slate-900 border-slate-800 text-slate-100"
+                    : "bg-white border-slate-300 text-salte-900"
+                    }`}
                 >
                   <SelectValue value="Select column" className="w-full" />
                 </SelectTrigger>
 
                 <SelectContent
-                  className={`transition-colors ${
-                    theme === "dark"
-                      ? "bg-slate-900 border-slate-800 text-slate-100"
-                      : "bg-white border-slate-200 text-slate-900"
-                  }`}
+                  className={`transition-colors ${theme === "dark"
+                    ? "bg-slate-900 border-slate-800 text-slate-100"
+                    : "bg-white border-slate-200 text-slate-900"
+                    }`}
                 >
                   {columns.map((column) => (
                     <SelectItem key={column._id} value={column._id}>
@@ -360,11 +346,10 @@ export default function CreateTaskModal({
 
           <button
             type="submit"
-            className={`w-full py-2 rounded-lg transition focus:outline-none focus:ring-2 ${
-              theme === "dark"
-                ? "bg-purple-500 text-white hover:bg-purple-600 focus:ring-purple-400"
-                : "bg-purple-600 text-white hover:bg-purple-700 focus:ring-purple-500"
-            }`}
+            className={`w-full py-2 rounded-lg transition focus:outline-none focus:ring-2 ${theme === "dark"
+              ? "bg-purple-500 text-white hover:bg-purple-600 focus:ring-purple-400"
+              : "bg-purple-600 text-white hover:bg-purple-700 focus:ring-purple-500"
+              }`}
           >
             Create Task
           </button>

@@ -33,13 +33,18 @@ export const create = mutation({
     if (!board || board.userId !== user._id) {
       throw new Error("Board not found");
     }
-    const column = await ctx.db.get(args.columnId);
-    if (!column || column.boardId !== args.boardId || column.userId !== user_id) {
-      throw new Error("Column not found")
-    }
-    const tasks = await ctx.db.query("tasks").filter((q) => q.eq(q.field("columnId"), args.columnId)).collect();
 
-    const maxOrder = Math.max(...tasks.map((t) => t.order), -1);
+    const column = await ctx.db.get(args.columnId);
+    if (!column || column.boardId !== args.boardId || column.userId !== user._id) {
+      throw new Error("Column not found");
+    }
+
+    const tasks = await ctx.db
+      .query("tasks")
+      .filter((q) => q.eq(q.field("columnId"), args.columnId))
+      .collect();
+
+    const maxOrder = Math.max(...tasks.map((t) => t.order ?? 0), -1);
 
     const taskId = await ctx.db.insert("tasks", {
       title: args.title,
@@ -52,9 +57,10 @@ export const create = mutation({
       userId: user._id,
       createdAt: Date.now(),
     });
+
     return await ctx.db.get(taskId);
-  }
-})
+  },
+});
 
 export const list = query({
   args: {
@@ -117,5 +123,109 @@ export const list = query({
     }
 
     return [];
+  },
+});
+
+export const update = mutation({
+  args: {
+    id: v.id("tasks"),
+    title: v.optional(v.string()),
+    description: v.optional(v.string()),
+    columnId: v.optional(v.id("columns")),
+    order: v.optional(v.number()),
+    subtasks: v.optional(
+      v.array(
+        v.object({
+          text: v.string(),
+          completed: v.boolean(),
+        })
+      )
+    ),
+    priority: v.optional(v.string()),
+  },
+  handler: async (ctx, args) => {
+    const identity = await ctx.auth.getUserIdentity();
+    if (!identity) throw new Error("Not authenticated");
+
+    const user = await ctx.db
+      .query("users")
+      .withIndex("by_clerk_id", (q) => q.eq("clerkId", identity.subject))
+      .unique();
+
+    if (!user) throw new Error("User not found");
+
+    const task = await ctx.db.get(args.id);
+    if (!task || task.userId !== user._id) {
+      throw new Error("Task not found");
+    }
+
+    const updates = {};
+    if (args.title !== undefined) updates.title = args.title;
+    if (args.description !== undefined) updates.description = args.description;
+    if (args.priority !== undefined) updates.priority = args.priority;
+    if (args.columnId !== undefined) updates.columnId = args.columnId;
+    if (args.order !== undefined) updates.order = args.order;
+    if (args.subtasks !== undefined) updates.subtasks = args.subtasks;
+
+    await ctx.db.patch(args.id, updates);
+    return await ctx.db.get(args.id);
+  },
+});
+
+export const updateOrder = mutation({
+  args: {
+    taskId: v.id("tasks"),
+    newColumnId: v.id("columns"),
+    newOrder: v.number(),
+  },
+  handler: async (ctx, args) => {
+    const identity = await ctx.auth.getUserIdentity();
+    if (!identity) throw new Error("Not authenticated");
+
+    const user = await ctx.db
+      .query("users")
+      .withIndex("by_clerk_id", (q) => q.eq("clerkId", identity.subject))
+      .unique();
+
+    if (!user) throw new Error("User not found");
+
+    const task = await ctx.db.get(args.taskId);
+    if (!task || task.userId !== user._id) {
+      throw new Error("Task not found");
+    }
+
+    const newColumn = await ctx.db.get(args.newColumnId);
+    if (!newColumn || newColumn.userId !== user._id) {
+      throw new Error("Column not found");
+    }
+
+    await ctx.db.patch(args.taskId, {
+      columnId: args.newColumnId,
+      order: args.newOrder,
+    });
+
+    return await ctx.db.get(args.taskId);
+  },
+});
+
+export const remove = mutation({
+  args: { id: v.id("tasks") },
+  handler: async (ctx, args) => {
+    const identity = await ctx.auth.getUserIdentity();
+    if (!identity) throw new Error("Not authenticated");
+
+    const user = await ctx.db
+      .query("users")
+      .withIndex("by_clerk_id", (q) => q.eq("clerkId", identity.subject))
+      .unique();
+
+    if (!user) throw new Error("User not found");
+
+    const task = await ctx.db.get(args.id);
+    if (!task || task.userId !== user._id) {
+      throw new Error("Task not found");
+    }
+
+    await ctx.db.delete(args.id);
   },
 });
